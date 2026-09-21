@@ -1,0 +1,339 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\fi  %% arXiv builds with pdfLaTeX; T1 keeps Fej\'er/Szeg\H{o} hyphenable and copy-pasteable, lmodern avoids Type 3 bitmaps
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Pn}{\mathcal{P}_n}
+
+\title{Snake polynomials with negative Chebyshev coefficients}
+\author{Samuel Paik-Heintz}
+\address{Independent researcher}
+\email{paik.s.ca@gmail.com}
+\date{}
+
+\subjclass[2020]{Primary 41A17, 41A50; Secondary 26C05, 42A05}
+\keywords{Snake polynomial, Chebyshev polynomials, equioscillation, Fej\'er--Riesz factorization, Bernstein--Szeg\H{o} polynomials, Markov--Duffin--Schaeffer inequality}
+
+\begin{document}
+
+\begin{abstract}
+We disprove a conjecture of G.~Nikolov that every continuous, even, convex majorant on $[-1,1]$ has snake polynomials with nonnegative Chebyshev expansions. The polynomial $1+\tfrac12x^2-\tfrac1{12}x^4$ has a degree-$4$ snake with a negative coefficient; so does the corner majorant $1+|x|$. For majorants $\mu=\sqrt{R}$, where $R\in\mathbb{R}[x]$ is positive on $[-1,1]$, the snakes form a Bern\-stein--Szeg\H{o} family. When $n\ge\deg R$, their Chebyshev coefficients equal the coefficients of the maximal Fej\'er--Riesz factor of $R$; a reflected formula holds down to $n=\lceil(\deg R)/2\rceil$. This coefficient criterion is strictly stronger than nonnegativity of the Chebyshev coefficients of $R$. For the polynomial counterexample, applying the criterion to $R=\mu^2$ gives a negative coefficient in every snake of degree $n\ge4$, at an interior position for $n\ge5$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\mu\in C[-1,1]$ be positive and let $\Pn$ denote the real polynomials of degree at most $n$. Among all $P\in\Pn$ with $|P|\le\mu$ on $[-1,1]$, the polynomial with the largest leading coefficient is the \emph{snake polynomial} $\omega_\mu^{(n)}$ \cite{Nik02}. It equioscillates between $\pm\mu$ at $n+1$ points (Lemma~\ref{lem:snake}) and equals the Chebyshev polynomial $T_n$ when $\mu\equiv1$. The snake is conjectured to be extremal in the Markov inequality with a majorant \cite{OP23}, but it need not be extremal in the companion Duffin--Schaeffer inequality \cite{OP23,NS2}. Nikolov and Shadrin proved extremality in both inequalities when the nonconstant Chebyshev coefficients of the snake are nonnegative \cite{NS2}. Nikolov posed the problem of characterizing majorants whose snakes have nonnegative or sign-alternating Chebyshev expansions \cite{OP23}, along with the following conjecture \cite{N,OP23}.
+
+\begin{conjecture}[Nikolov \cite{N,OP23}]\label{conj:nik}
+If $\mu\ge0$ is continuous, even, and convex on $[-1,1]$, then the Chebyshev coefficients of $\omega_\mu^{(n)}$ are nonnegative for every $n$.
+\end{conjecture}
+
+We define snakes only for $\mu>0$; both counterexample majorants satisfy $\mu\ge1$.
+
+\begin{theorem}\label{thm:counter}
+The majorant
+\[
+\mu(x)=1+\tfrac12 x^2-\tfrac1{12}x^4
+\]
+is even and convex on $[-1,1]$, satisfies $\mu\ge1$, and has degree-$4$ snake $\omega_\mu^{(4)}=c_0T_0+c_2T_2+c_4T_4$, where
+\[
+c_0=\frac{19}{32}-\frac{\sqrt{51}}{12}\approx-1.37\cdot10^{-3},\qquad c_2=\frac{5}{24},\qquad c_4=\frac{59}{96}+\frac{\sqrt{51}}{12}.
+\]
+In particular, $c_0<0$, so Conjecture~\ref{conj:nik} fails.
+\end{theorem}
+
+Because $c_4>0$, reversing the orientation retains a negative coefficient. The inequalities $c_0<0<c_2<c_4$ preclude a sign-alternating expansion. For the corner majorant $1+|x|$, the negative coefficient has about $54$ times the magnitude of $c_0$ (Proposition~\ref{prop:corner}; cf.\ \cite[Fig.~4(b)]{N}).
+
+We next consider majorants $\mu=\sqrt{R}$, where $R\in\mathbb{R}[x]$ has degree $s$ and is positive on $[-1,1]$. The Fej\'er--Riesz theorem \cite{GS} gives
+\[
+R(\cos\theta)=|h(e^{i\theta})|^2,\qquad h(z)=\sum_{j=0}^{s}h_jz^j.
+\]
+We choose the unique factor $h$ with real coefficients, all zeros in the open unit disk, and $h_s>0$ (Lemma~\ref{lem:fr}); this is the maximal factor of $R$.
+
+\begin{theorem}[Reflected factor formula]\label{thm:block}
+Let $R\in\mathbb{R}[x]$ have degree $s\ge1$ and be positive on $[-1,1]$, let $h(z)=\sum_{j=0}^{s}h_jz^j$ be its maximal factor, and set $\mu=\sqrt{R}$. For every integer $n\ge\lceil s/2\rceil$, with $N=n-s$,
+\begin{equation}\label{eq:reflected}
+\omega_\mu^{(n)}(\cos\theta)=\Real\big(e^{iN\theta}h(e^{i\theta})\big)
+=\sum_{j=0}^{s}h_jT_{|N+j|}(\cos\theta),
+\end{equation}
+so $[T_m]\omega_\mu^{(n)}=\sum_{|N+j|=m}h_j$. If $n<\lceil s/2\rceil$, the sum in \eqref{eq:reflected} has degree $s-n>n$ and cannot equal the snake. In particular, for $n\ge s$,
+\begin{equation}\label{eq:band}
+\omega_\mu^{(n)}=\sum_{j=0}^{s}h_jT_{n-s+j}.
+\end{equation}
+Thus $\omega_\mu^{(n)}$ has nonnegative Chebyshev coefficients for every $n\ge\lceil s/2\rceil$ if and only if $h_j\ge0$ for all $j$.
+\end{theorem}
+
+This criterion characterizes one of the classes requested in \cite{OP23}, but nonnegative Chebyshev coefficients of $R$ do not suffice (Remark~\ref{rem:sharp}). For the majorant in Theorem~\ref{thm:counter}, Proposition~\ref{prop:witness} gives a negative coefficient in every snake of degree $n\ge4$, at an interior position for $n\ge5$, while its snakes of degrees $n\le3$ have nonnegative coefficients. The interior position matters because the condition in \cite{NS2} does not constrain $[T_0]\omega$. Convexity neither implies nor excludes nonnegativity (Remark~\ref{rem:relation}).
+
+The formula in Theorem~\ref{thm:block} is classical. Videnskii identifies these snakes with Bernstein--Szeg\H{o} orthogonal polynomials for the weight $1/\big(R\sqrt{1-x^2}\,\big)$ \cite{Vid}; see also \cite[\S10.1]{NS1}.\footnote{The weight is printed as $1/\big(\mu\sqrt{1-x^2}\,\big)$ in \cite[\S10.1]{NS1}.} Szeg\H{o} gives \eqref{eq:reflected} for $n\ge\lceil s/2\rceil$ \cite[Thm.~2.6]{Sz}. The reflected form appears without proof in the arXiv version of \cite[Lemma~8.1]{NS2}. Theorem~\ref{thm:block} records the range endpoint and sign criterion. The criterion extends \cite[Lemma~10.3]{NS1}; the counterexamples and the proof that nonnegative Chebyshev coefficients of $R$ do not suffice are new.
+
+\section{Preliminaries}
+
+Throughout, $T_k$ denotes the Chebyshev polynomial of the first kind, with $T_k(\cos\theta)=\cos k\theta$. We write $\|f\|=\max_{x\in[-1,1]}|f(x)|$ for the uniform norm and $[T_k]P$ for the coefficient of $T_k$ in the Chebyshev expansion of $P$.
+
+\subsection{Snake polynomials}
+Let $\mu\in C[-1,1]$ with $\mu>0$. Call $P\in\Pn$ \emph{admissible} if $|P(x)|\le\mu(x)$ on $[-1,1]$.
+
+\begin{lemma}\label{lem:snake}
+Let $\mu\in C[-1,1]$ with $\mu>0$ and let $n\ge0$.
+\begin{itemize}
+\item[(i)] The snake $\omega:=\omega_\mu^{(n)}$ exists; its leading coefficient is positive, so $\deg\omega=n$.
+\item[(ii)] $\omega$ is the unique $P\in\Pn$ with the two properties
+\begin{itemize}
+\item[(a)] $|P(x)|\le\mu(x)$ for all $x\in[-1,1]$;
+\item[(b)] $P(\tau_i)=(-1)^i\mu(\tau_i)$ at some points $1\ge\tau_0>\cdots>\tau_n\ge-1$.
+\end{itemize}
+\item[(iii)] If $\mu$ is even, then $\omega(-x)=(-1)^n\omega(x)$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Compactness gives existence, and the standard alternation argument for the Chebyshev system $\{T_0,\dots,T_n\}$ gives (ii); see \cite{KS} (cf.\ \cite{N}). The leading coefficient is positive because $\varepsilon T_n$ is admissible when $0<\varepsilon\le\min\mu$. If $\mu$ is even, $(-1)^n\omega(-x)$ is admissible with the same leading coefficient and reflected alternation points, so uniqueness in (ii) gives (iii).
+\end{proof}
+
+\subsection{The maximal Fej\'er--Riesz factor}
+Let $R\in\mathbb{R}[x]$ with $\deg R=s\ge1$ and $R>0$ on $[-1,1]$, and write
+\[
+R(\cos\theta)=\sum_{k=0}^{s}\rho_k\cos k\theta.
+\]
+The leading coefficient of $R$ equals $2^{s-1}\rho_s$, so $\rho_s\ne0$.
+
+\begin{lemma}\label{lem:fr}
+There is a unique polynomial $h(z)=\sum_{j=0}^{s}h_jz^j$ with real coefficients, all zeros in the open unit disk, and $h_s>0$, such that
+\begin{equation}\label{eq:fr}
+R(\cos\theta)=|h(e^{i\theta})|^2,\qquad \theta\in\mathbb{R}.
+\end{equation}
+We call $h$ the \emph{maximal (Fej\'er--Riesz) factor} of $R$ and write $h_Q$ for the maximal factor of $Q$. If $z_1,\dots,z_s$ are the zeros of $h$, then:
+\begin{itemize}
+\item[(i)] $\rho_0=\sum_l h_l^2$ and $\rho_k=2\sum_l h_lh_{l+k}$ for $k\ge1$; in particular, $h_0=\rho_s/(2h_s)\ne0$.
+\item[(ii)] $|h_0|=h_s\prod_k|z_k|<h_s$.
+\item[(iii)] $h(1)>0$ and $(-1)^s h(-1)>0$.
+\item[(iv)] If $Q_1,Q_2\in\mathbb{R}[x]$ have degree $\ge1$ and are positive on $[-1,1]$, then $h_{Q_1Q_2}=h_{Q_1}h_{Q_2}$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The Fej\'er--Riesz theorem \cite{GS}, \cite[\S1.2]{Sz} gives a factorization \eqref{eq:fr}, unique up to phase, whose factor has degree $s$ and all zeros in the closed disk. Because $R>0$, the factor has no zeros on the unit circle. Conjugation symmetry allows real coefficients, and $h_s>0$ fixes the phase. Comparing Fourier coefficients gives (i). The identity $h_0=h_s\prod_k(-z_k)$ proves (ii), while the real zeros and conjugate pairs give
+\[
+h(1)=h_s\prod_k(1-z_k)>0,\qquad (-1)^s h(-1)=h_s\prod_k(1+z_k)>0.
+\]
+The product $h_{Q_1}h_{Q_2}$ has the required normalization and boundary modulus for $Q_1Q_2$, proving (iv) by uniqueness.
+\end{proof}
+
+\section{The counterexamples}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counter}]
+The polynomial is even. Since $\mu''=1-x^2\ge0$ and $\mu-1=\tfrac1{12}x^2(6-x^2)\ge0$ on $[-1,1]$, it is convex and satisfies $\mu\ge1$.
+
+Define $b>0$ by $b^2=\tfrac{2\sqrt{51}-12}{5}$, the positive root of $5t^2+24t-12=0$; then $b^2\in(0,1)$. Set
+\begin{gather*}
+M=\frac{2}{b^4}=\frac{29+4\sqrt{51}}{6},\qquad L=-\frac16-M=-\frac{15+2\sqrt{51}}{3},\\
+P:=\mu-Lx^2(x^2-1)\in\mathcal{P}_4.
+\end{gather*}
+By definition,
+\begin{equation}\label{eq:minusid}
+\mu-P=Lx^2(x^2-1).
+\end{equation}
+Comparison of coefficients using $5b^4+24b^2-12=0$ gives
+\begin{equation}\label{eq:plusid}
+\mu+P=M(x^2-b^2)^2.
+\end{equation}
+
+Both right-hand sides are nonnegative on $[-1,1]$: $M>0$, while $L<0$ and $x^2(x^2-1)\le0$. Hence $|P|\le\mu$. The polynomial $\mu-P$ vanishes exactly at $x\in\{0,\pm1\}$, whereas $\mu+P$ vanishes exactly at $x=\pm b$. Thus $P$ alternates between $+\mu$ and $-\mu$ at $1>b>0>-b>-1$. Lemma~\ref{lem:snake}(ii) gives $P=\omega_\mu^{(4)}$.
+
+Expanding $P=1+(\tfrac12+L)x^2-(\tfrac1{12}+L)x^4$ using
+\[
+x^2=\tfrac12(T_0+T_2),\qquad x^4=\tfrac18(3T_0+4T_2+T_4)
+\]
+yields
+\[
+c_0=\tfrac{39}{32}+\tfrac{L}{8},\qquad c_2=\tfrac{5}{24},\qquad c_4=-\tfrac1{96}-\tfrac{L}{8}.
+\]
+Substituting the value of $L$ gives the stated expressions. The inequality $8\sqrt{51}>57$, equivalent to $3264>3249$, proves that $c_0<0$.
+\end{proof}
+
+\begin{proposition}\label{prop:corner}
+The conjecture also fails for a corner majorant: $\mu(x)=1+|x|$ is continuous, even, and convex, satisfies $\mu\ge1$, and has degree-$4$ snake $\omega_\mu^{(4)}=d_0+\tfrac12T_2+d_4T_4$, where
+\[
+d_4=\frac{1+2\beta}{16\beta(1-2\beta^2)},\qquad d_0=\frac32-d_4\approx-7.37\cdot10^{-2}<0.
+\]
+Here $\beta\approx0.6557$ is the unique positive root of $2\beta^4+3\beta^3+8\beta^2-\beta-4=0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:snake}(iii), the snake is even and has the form $d_0+d_2T_2+d_4T_4$. Let $P$ be the polynomial of this form that equals $+\mu$ at $0$ and $\pm1$ and is tangent to $-\mu$ at $\pm\beta$. We verify below that $P$ is the snake.
+
+The conditions $P(0)=1$ and $P(1)=2$ give $d_2=\tfrac12$ and
+\[
+P(x)=1+(1-8d_4)x^2+8d_4x^4.
+\]
+On $(0,1)$ the tangency conditions read
+\[
+P(\beta)=-(1+\beta),\qquad P'(\beta)=-1;
+\]
+the latter gives $d_4=\tfrac{1+2\beta}{16\beta(1-2\beta^2)}$, and substituting this into the former yields
+\begin{equation}\label{eq:cornerquartic}
+2\beta^4+3\beta^3+8\beta^2-\beta-4=0.
+\end{equation}
+Write $f(t)=2t^4+3t^3+8t^2-t-4$ for the left-hand side of \eqref{eq:cornerquartic}. Since $f''(t)=24t^2+18t+16>0$, $f(0)<0$, and $f(t)\to\infty$, the polynomial has exactly one positive root. The inequalities $f(\tfrac{131}{200})<0<f(1/\sqrt2)$ give
+\[
+\frac{131}{200}<\beta<\frac1{\sqrt2},
+\]
+so $d_4>0$. The lower bound also gives $d_0<0$:
+\[
+d_4-\frac32=\frac{48\beta^3-22\beta+1}{16\beta(1-2\beta^2)},
+\]
+whose denominator is positive. The numerator $48t^3-22t+1$ equals $\tfrac{39273}{500000}>0$ at $t=\tfrac{131}{200}$ and has derivative $144t^2-22>0$ for $t\ge\tfrac{131}{200}$, since $144(\tfrac{131}{200})^2>22$. The numerator is positive at $t=\beta$, so $d_4>\tfrac32$.
+
+To prove admissibility, we use the identities
+\[
+\mu-P=x(1-x)(8d_4x^2+8d_4x+1),\qquad \mu+P=8d_4(x-\beta)^2\big(x^2+2\beta x+\tfrac1{4d_4\beta^2}\big),
+\]
+where the first holds for every $d_4$ and the second follows from \eqref{eq:cornerquartic}. Since $d_4>0$, both right-hand sides are nonnegative. By evenness, $|P|\le\mu$ on $[-1,1]$, and the values alternate $+,-,+,-,+$ at $1>\beta>0>-\beta>-1$. Lemma~\ref{lem:snake}(ii) completes the proof.
+\end{proof}
+
+\section{A sign criterion for \texorpdfstring{$\mu=\sqrt{R}$}{mu = sqrt(R)}}
+
+Throughout this section, $R\in\mathbb{R}[x]$ has degree $s\ge1$ and is positive on $[-1,1]$, $h$ is its maximal factor, and $\mu=\sqrt{R}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:block}]
+Let
+\[
+\omega(\cos\theta):=\Real\big(e^{iN\theta}h(e^{i\theta})\big)=\sum_{j=0}^{s}h_j\cos(N+j)\theta=\sum_{j=0}^{s}h_j\,T_{|N+j|}(\cos\theta).
+\]
+Since $n\ge\lceil s/2\rceil$, we have $\max(|N|,N+s)=n$, so $\omega\in\Pn$. The bound $|\omega(\cos\theta)|\le|h(e^{i\theta})|=\mu(\cos\theta)$ makes $\omega$ admissible. Write $h(e^{i\theta})=r(\theta)e^{i\psi(\theta)}$ with $r>0$ and $\psi$ continuous, and put $\Phi:=N\theta+\psi$. Then $\omega(\cos\theta)=\mu(\cos\theta)\cos\Phi(\theta)$.
+
+Each zero $z_k$ of $h$ satisfies
+\[
+\frac{d}{d\theta}\arg(e^{i\theta}-z_k)=\frac12+\frac{1-|z_k|^2}{2\,|e^{i\theta}-z_k|^2}>\frac12.
+\]
+Summing over the zeros gives $\Phi'=N+\psi'>N+\tfrac{s}{2}\ge0$, so $\Phi$ is strictly increasing. By the argument principle, $\arg h(e^{i\theta})$ increases by $2\pi s$ over $[0,2\pi]$. The symmetry $h(e^{-i\theta})=\overline{h(e^{i\theta})}$ makes the increases over $[0,\pi]$ and $[\pi,2\pi]$ equal. Hence
+\[
+\psi(\pi)-\psi(0)=s\pi,\qquad \Phi(\pi)-\Phi(0)=(N+s)\pi=n\pi.
+\]
+Since $h(\pm1)\in\mathbb{R}\setminus\{0\}$, both $\Phi(0)$ and $\Phi(\pi)$ lie in $\pi\mathbb{Z}$. As $\Phi$ increases strictly by $n\pi$, the function $\cos\Phi$ takes the values $\pm1$ alternately at exactly $n+1$ points of $[0,\pi]$, including the endpoints. Thus $\omega$ attains $\pm\mu$ alternately at $n+1$ points of $[-1,1]$.
+
+At the rightmost alternation point $x=1$, corresponding to $\theta=0$, we have $\omega(1)=h(1)>0$ by Lemma~\ref{lem:fr}(iii). Thus the signs agree with condition~(b), and Lemma~\ref{lem:snake}(ii) gives $\omega=\omega_\mu^{(n)}$.
+
+For $n<\lceil s/2\rceil$, the sum $\sum_{j=0}^{s}h_j\,T_{|N+j|}$ has degree $\max(|N|,N+s)=s-n>n$. Its $T_{s-n}$ coefficient is $h_0\ne0$ by Lemma~\ref{lem:fr}(i), since the only other possible index is $j=2(s-n)>s$. Hence the formula cannot equal the snake.
+
+If $n\ge s$, all indices $N+j$ are nonnegative, giving \eqref{eq:band}. If every $h_j$ is nonnegative, then so is every coefficient sum in \eqref{eq:reflected}. Conversely, if the snakes have nonnegative coefficients for all $n\ge\lceil s/2\rceil$, then \eqref{eq:band}, applied for $n\ge s$, yields $h_j\ge0$ for every $j$.
+\end{proof}
+
+\begin{remark}[Variational meaning]\label{rem:var}
+Every real factor of $R$ with positive leading coefficient is obtained by reflecting a conjugation-closed set $E$ of zeros, $z_k\mapsto1/\bar z_k$. Reflecting $E$ multiplies both the factor's leading coefficient and that of the corresponding admissible polynomial for $n\ge s$ by $\prod_{k\in E}|z_k|$, which is less than $1$ unless $E=\varnothing$. Hence the maximal factor produces the snake and maximizes the leading coefficient in this family.
+\end{remark}
+
+\begin{remark}[Sharpness]\label{rem:sharp}
+By Lemma~\ref{lem:fr}(i), nonnegative $h_j$ imply nonnegative $\rho_k$, but the converse fails. Let
+\[
+h(z)=3+3z-z^2+6z^3.
+\]
+Cohn's rule applies because $|h(0)|=3<6$ and reduces the unit-disk condition to that for
+\[
+\frac{6h(z)-3z^3h(1/z)}{z}=27z^2-15z+21.
+\]
+The latter polynomial has conjugate roots of modulus $\sqrt{7/9}<1$, so all zeros of $h$ lie in the open unit disk. Although $h_2=-1<0$, the resulting $R$ has $(\rho_0,\rho_1,\rho_2,\rho_3)=(55,0,30,36)\ge0$. By Theorem~\ref{thm:block}, every snake of $\sqrt{R}$ of degree $n\ge3$ has coefficient $-1$ at $T_{n-1}$.
+\end{remark}
+
+\begin{remark}[Multiplicativity]\label{rem:mult}
+Let $Q_1,Q_2$ satisfy the assumptions of Lemma~\ref{lem:fr}(iv). For $n\ge\deg(Q_1Q_2)$, the bands of $\sqrt{Q_1Q_2}$, $\sqrt{Q_1}$, and $\sqrt{Q_2}$ are the coefficient sequences of their maximal factors. Since $h_{Q_1Q_2}=h_{Q_1}h_{Q_2}$, the first band is the convolution of the other two, as in \cite[Lemma~8.2]{NS2}.
+\end{remark}
+
+\begin{proposition}\label{prop:witness}
+Let $\mu=1+\tfrac12x^2-\tfrac1{12}x^4$ be the majorant of Theorem~\ref{thm:counter} and let $R=\mu^2$, so that $s=8$. Then $[T_{n-4}]\,\omega_\mu^{(n)}<0$ for every $n\ge4$. For $n\ge5$, this coefficient is at an interior position. The snakes of degrees $0\le n\le3$ have nonnegative coefficients.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the maximal factor of $R$.} The Chebyshev expansion of $\mu$ is
+\[
+\mu(\cos\theta)=\tfrac{39}{32}+\tfrac{5}{24}\cos2\theta-\tfrac1{96}\cos4\theta=:g(2\theta).
+\]
+Let $q(w)=q_0+q_1w+q_2w^2$ be the maximal factor of $G(y):=\tfrac{59}{48}+\tfrac{5}{24}y-\tfrac1{48}y^2$. We have $G(\cos\phi)=g(\phi)$, and $G$ is positive on $[-1,1]$ because it is concave, with $G(-1)=1$ and $G(1)=\tfrac{17}{12}$. Set $p(z):=q(z^2)$. This polynomial has real coefficients, zeros in the open disk, positive leading coefficient, and $|p(e^{i\theta})|^2=g(2\theta)=\mu(\cos\theta)$. By uniqueness, $p=h_\mu$; Lemma~\ref{lem:fr}(iv) then gives $h=h_{\mu\cdot\mu}=p^2$. Hence $h_{2k+1}=0$ and
+\[
+h_0=q_0^2,\qquad h_2=2q_0q_1,\qquad h_4=q_1^2+2q_0q_2,\qquad h_6=2q_1q_2,\qquad h_8=q_2^2.
+\]
+Lemma~\ref{lem:fr}(i), applied to $q$ and $G$, gives
+\begin{equation}\label{eq:qsystem}
+q_1(q_0+q_2)=\tfrac{5}{48},\qquad q_0q_2=-\tfrac1{192}.
+\end{equation}
+Put $S:=q_0+q_2$. The normalization gives $q_2>0$, while Lemma~\ref{lem:fr}(ii)--(iii) gives $S>0$ and $q(-1)>0$. The relations in \eqref{eq:qsystem} now give
+\[
+q_2>0,\ q_0q_2=-\tfrac1{192}\Longrightarrow q_0<0,
+\qquad
+S>0,\ q_1S=\tfrac5{48}\Longrightarrow q_1>0.
+\]
+Since $q(-1)^2=G(-1)=1$, we have $q(-1)=1$, hence $S=1+q_1$ and $q_1(1+q_1)=\tfrac5{48}$. Therefore $q_1<\tfrac1{10}$, $q_2>S>1$, and $|q_0|=1/(192q_2)<1/192$. These inequalities give $h_2<0$ and
+\[
+h_0+h_4=q_0^2+q_1^2-\tfrac1{96}<\tfrac1{192^2}+\tfrac1{100}-\tfrac1{96}<0.
+\]
+For $n=4$, Theorems~\ref{thm:block} and~\ref{thm:counter} give $h_4=[T_0]\omega_\mu^{(4)}=c_0<0$.
+
+\emph{Step 2: negativity for $n\ge5$.} For $n\ge8$, Theorem~\ref{thm:block} places $h_4=c_0<0$ at the interior position $T_{n-4}$. For $5\le n\le7$, the same theorem gives
+\[
+[T_1]\,\omega_\mu^{(5)}=h_2+h_4,\qquad [T_2]\,\omega_\mu^{(6)}=h_0+h_4,\qquad [T_3]\,\omega_\mu^{(7)}=h_4,
+\]
+all negative and at interior positions.
+
+\emph{Step 3: nonnegativity for $n\le3$.} Theorem~\ref{thm:block} requires $n\ge\lceil s/2\rceil=4$, so we treat these degrees separately. For $n=0$, $T_0$ is admissible and equals $\mu$ at $0$, so Lemma~\ref{lem:snake}(ii) gives $\omega_\mu^{(0)}=T_0$. For $n=1$,
+\[
+\mu(x)-\tfrac{17}{12}|x|=\tfrac1{12}(1-|x|)\big(|x|^3+|x|^2-5|x|+12\big)\ge0
+\]
+with equality only at $\pm1$, so $\omega_\mu^{(1)}=\tfrac{17}{12}T_1$ by Lemma~\ref{lem:snake}(ii). For $n=2$, the polynomial $P=\tfrac{5}{24}T_0+\tfrac{29}{24}T_2$ satisfies
+\[
+\mu-P=\tfrac1{12}(1-x^2)(24+x^2)\ge0,\qquad \mu+P=\tfrac1{12}x^2(35-x^2)\ge0,
+\]
+with equioscillation at $1,0,-1$, so $\omega_\mu^{(2)}=P$ by Lemma~\ref{lem:snake}(ii).
+
+For $n=3$, let $\tau_0>\tau_1>\tau_2>\tau_3$ be the alternation points of $\omega:=\omega_\mu^{(3)}$. By Lemma~\ref{lem:snake}(iii), $\omega=\gamma_1T_1+\gamma_3T_3$ is odd. We claim that $\tau_0=1$ and $\tau_3=-1$. The polynomial $\mu-\omega$ is a quartic with leading coefficient $-\tfrac1{12}$; it is nonnegative on $[-1,1]$ and vanishes at $\tau_0$ and $\tau_2$, which carry $+\mu$. Of these two points, $\tau_2>\tau_3\ge-1$ is interior. If $\tau_0<1$ were also interior, both would be double zeros, forcing
+\[
+\mu-\omega=-\tfrac1{12}(x-\tau_0)^2(x-\tau_2)^2\le0,
+\]
+contradicting $(\mu-\omega)(\tau_1)=2\mu(\tau_1)\ge2$. Hence $\tau_0=1$, and the same argument applied to $\mu+\omega$ gives $\tau_3=-1$.
+
+The alternation point at $1$ gives $\gamma_1+\gamma_3=\mu(1)=\tfrac{17}{12}$, and $\gamma_3>0$ because the leading coefficient $4\gamma_3$ is positive (Lemma~\ref{lem:snake}(i)). Since $\mu$ increases on $[0,1]$, Chebyshev's extremal property gives $\gamma_3=|[T_3]\omega|\le\|\omega\|\le\|\mu\|=\tfrac{17}{12}$. If $\gamma_3=\tfrac{17}{12}$, equality throughout would force $\omega=\tfrac{17}{12}T_3$, but this polynomial is not admissible:
+\[
+\tfrac{17}{12}\,\big|T_3(\tfrac12)\big|=\tfrac{272}{192}>\tfrac{215}{192}=\mu(\tfrac12).
+\]
+Hence $\gamma_3<\tfrac{17}{12}$ and $\gamma_1=\tfrac{17}{12}-\gamma_3>0$.
+\end{proof}
+
+\begin{remark}[Convexity versus the sign criterion]\label{rem:relation}
+Convexity does not determine the coefficient signs. Proposition~\ref{prop:witness} gives a convex majorant with a negative coefficient in every snake of degree $n\ge4$. By contrast, $\mu=\sqrt{1+cx^2}$ ($c>0$) is convex and has maximal factor
+\[
+h(z)=\frac{\sqrt{1+c}-1}{2}+\frac{\sqrt{1+c}+1}{2}\,z^2.
+\]
+The coefficients of $h$ are nonnegative, so Theorem~\ref{thm:block} gives nonnegative coefficients in every snake of degree $n\ge1$; the case $n=0$ follows from the definition. This is the one-factor case of \cite[Lemma~10.3]{NS1}.
+\end{remark}
+
+\section*{Use of AI tools}
+Anthropic's Claude Opus 4.8 and Claude Fable 5 assisted with problem selection, counterexample search, and manuscript preparation. The author reviewed all output and takes full responsibility for this work.
+
+\begin{thebibliography}{9}
+\bibitem{N} G.\ Nikolov, \emph{Snake polynomials} (Problem~7.1 and Conjecture~7.1), in: M.\ Manskova (comp.), \emph{Open problems UP24} (Unexpected Phenomena in Energy Minimization and Polarization, Sofia, 2024), arXiv:2504.04845.
+\bibitem{OP23} G.\ Nikolov, \emph{Snake polynomials with positive Chebyshev expansions}, in: L.\ Kryvonos (comp.), \emph{Open problems on polynomials, their zero distribution and related questions: 2023} (Hausdorff Geometry of Polynomials, Sofia, 2023), arXiv:2312.07754.
+\bibitem{Nik02} G.\ Nikolov, \emph{Snake polynomials and Markov-type inequalities}, in: Approximation Theory: A Volume Dedicated to Blagovest Sendov (B.\ Bojanov, ed.), DARBA, Sofia, 2002, pp.\ 342--352.
+\bibitem{NS1} G.\ Nikolov and A.\ Shadrin, \emph{On Markov--Duffin--Schaeffer inequalities with a majorant}, in: Constructive Theory of Functions (Sozopol 2010; G.\ Nikolov and R.\ Uluchev, eds.), Prof.\ M.\ Drinov Acad.\ Publ.\ House, Sofia, 2012, pp.\ 227--264.
+\bibitem{NS2} G.\ Nikolov and A.\ Shadrin, \emph{On Markov--Duffin--Schaeffer inequalities with a majorant.\ II}, in: Constructive Theory of Functions (Sozopol 2013; K.\ Ivanov, G.\ Nikolov and R.\ Uluchev, eds.), Prof.\ M.\ Drinov Acad.\ Publ.\ House, Sofia, 2014, pp.\ 175--197; arXiv:1210.7795 (lemma numbers cited in the text refer to the arXiv version).
+\bibitem{Vid} V.\ S.\ Videnskii, \emph{On estimates of derivatives of a polynomial}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{15} (1951), 401--420 (Russian).
+\bibitem{KS} S.\ Karlin and W.\ J.\ Studden, \emph{Tchebycheff Systems: With Applications in Analysis and Statistics}, Interscience, New York, 1966.
+\bibitem{GS} U.\ Grenander and G.\ Szeg\H{o}, \emph{Toeplitz Forms and Their Applications}, Univ.\ California Press, Berkeley, 1958 (Fej\'er--Riesz factorization).
+\bibitem{Sz} G.\ Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ \textbf{23}, Amer.\ Math.\ Soc., Providence, RI, 1975.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,6 @@
+# Track only the paper; build output, renders, and notes stay local.
+*
+!.gitignore
+!README.md
+!snakepolynomials.tex
+!snakepolynomials.pdf
