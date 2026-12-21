@@ -1,6 +1,8 @@
 # Snake polynomials with negative Chebyshev coefficients
 
-Samuel Paik-Heintz
+Samuel Lee Paik-Heintz
+
+Accepted for publication in *Proceedings of the American Mathematical Society*.
 
 [PDF](snakepolynomials.pdf) · [LaTeX source](snakepolynomials.tex)
 
