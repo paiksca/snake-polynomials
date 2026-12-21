@@ -37,7 +37,7 @@ We disprove a conjecture of G.~Nikolov that every continuous, even, convex major
 
 \section{Introduction}
 
-Let $\mu\in C[-1,1]$ be positive and let $\Pn$ denote the real polynomials of degree at most $n$. Among all $P\in\Pn$ with $|P|\le\mu$ on $[-1,1]$, the polynomial with the largest leading coefficient is the \emph{snake polynomial} $\omega_\mu^{(n)}$ \cite{Nik02}. It equioscillates between $\pm\mu$ at $n+1$ points (Lemma~\ref{lem:snake}) and equals the Chebyshev polynomial $T_n$ when $\mu\equiv1$. The snake is conjectured to be extremal in the Markov inequality with a majorant \cite{OP23}, but it need not be extremal in the companion Duffin--Schaeffer inequality \cite{OP23,NS2}. Nikolov and Shadrin proved extremality in both inequalities when the nonconstant Chebyshev coefficients of the snake are nonnegative \cite{NS2}. Nikolov posed the problem of characterizing majorants whose snakes have nonnegative or sign-alternating Chebyshev expansions \cite{OP23}, along with the following conjecture \cite{N,OP23}.
+Let $\mu\in C[-1,1]$ be positive and let $\Pn$ denote the real polynomials of degree at most $n$. Among all $P\in\Pn$ with $|P|\le\mu$ on $[-1,1]$, the polynomial with the largest leading coefficient is the \emph{snake polynomial} $\omega_\mu^{(n)}$ \cite{Nik02}. It equioscillates between $\pm\mu$ at $n+1$ points (Lemma~\ref{lem:snake}) and equals the Chebyshev polynomial $T_n$ when $\mu\equiv1$. The snake is conjectured to be extremal in the Markov inequality with a majorant \cite{OP23}, but it need not be extremal in the companion Duffin--Schaeffer inequality \cite{OP23,NS2}. Nikolov and Shadrin proved extremality in both inequalities when the nonconstant Chebyshev coefficients of the snake are nonnegative, first for even majorants \cite{NS1} and then in general \cite[Theorem~1.5]{NS2}. Because snake polynomials are rarely known in closed form, their Chebyshev coefficients can seldom be checked for every degree $n$, and the open problem in \cite{OP23} asks for classes of majorants whose snakes have nonnegative or sign-alternating Chebyshev expansions. Nikolov posed the following conjecture \cite{N,OP23}.
 
 \begin{conjecture}[Nikolov \cite{N,OP23}]\label{conj:nik}
 If $\mu\ge0$ is continuous, even, and convex on $[-1,1]$, then the Chebyshev coefficients of $\omega_\mu^{(n)}$ are nonnegative for every $n$.
@@ -105,6 +105,8 @@ Let $\mu\in C[-1,1]$ with $\mu>0$ and let $n\ge0$.
 \begin{proof}
 Compactness gives existence, and the standard alternation argument for the Chebyshev system $\{T_0,\dots,T_n\}$ gives (ii); see \cite{KS} (cf.\ \cite{N}). The leading coefficient is positive because $\varepsilon T_n$ is admissible when $0<\varepsilon\le\min\mu$. If $\mu$ is even, $(-1)^n\omega(-x)$ is admissible with the same leading coefficient and reflected alternation points, so uniqueness in (ii) gives (iii).
 \end{proof}
+
+Karlin and Studden \cite{KS} and Karlin \cite{Kar76} study snakes for other Chebyshev systems and for two-sided restrictions $\varphi\le P\le\psi$ with continuous $\varphi<\psi$.
 
 \subsection{The maximal Fej\'er--Riesz factor}
 Let $R\in\mathbb{R}[x]$ with $\deg R=s\ge1$ and $R>0$ on $[-1,1]$, and write
@@ -190,7 +192,7 @@ the latter gives $d_4=\tfrac{1+2\beta}{16\beta(1-2\beta^2)}$, and substituting t
 \begin{equation}\label{eq:cornerquartic}
 2\beta^4+3\beta^3+8\beta^2-\beta-4=0.
 \end{equation}
-Write $f(t)=2t^4+3t^3+8t^2-t-4$ for the left-hand side of \eqref{eq:cornerquartic}. Since $f''(t)=24t^2+18t+16>0$, $f(0)<0$, and $f(t)\to\infty$, the polynomial has exactly one positive root. The inequalities $f(\tfrac{131}{200})<0<f(1/\sqrt2)$ give
+Write $f(t)=2t^4+3t^3+8t^2-t-4$ for the left-hand side of \eqref{eq:cornerquartic}. The coefficients of $f$ change sign once, so Descartes' rule of signs shows that $\beta$ is the only positive root of $f$. Since $f(0)=-4$, $f$ is negative on $(0,\beta)$ and positive on $(\beta,\infty)$. The inequalities $f(\tfrac{131}{200})<0<f(1/\sqrt2)$ give
 \[
 \frac{131}{200}<\beta<\frac1{\sqrt2},
 \]
@@ -322,16 +324,17 @@ The coefficients of $h$ are nonnegative, so Theorem~\ref{thm:block} gives nonneg
 \end{remark}
 
 \section*{Use of AI tools}
-Anthropic's Claude Opus 4.8 and Claude Fable 5 assisted with problem selection, counterexample search, and manuscript preparation. The author reviewed all output and takes full responsibility for this work.
+The author used Anthropic's Claude models, Claude Opus~4.8 and Claude Fable~5, to help select the problem, search for and test candidate counterexamples, explore proof strategies, and prepare the manuscript. The author independently verified all computations and proofs and takes full responsibility for the manuscript.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{N} G.\ Nikolov, \emph{Snake polynomials} (Problem~7.1 and Conjecture~7.1), in: M.\ Manskova (comp.), \emph{Open problems UP24} (Unexpected Phenomena in Energy Minimization and Polarization, Sofia, 2024), arXiv:2504.04845.
 \bibitem{OP23} G.\ Nikolov, \emph{Snake polynomials with positive Chebyshev expansions}, in: L.\ Kryvonos (comp.), \emph{Open problems on polynomials, their zero distribution and related questions: 2023} (Hausdorff Geometry of Polynomials, Sofia, 2023), arXiv:2312.07754.
 \bibitem{Nik02} G.\ Nikolov, \emph{Snake polynomials and Markov-type inequalities}, in: Approximation Theory: A Volume Dedicated to Blagovest Sendov (B.\ Bojanov, ed.), DARBA, Sofia, 2002, pp.\ 342--352.
 \bibitem{NS1} G.\ Nikolov and A.\ Shadrin, \emph{On Markov--Duffin--Schaeffer inequalities with a majorant}, in: Constructive Theory of Functions (Sozopol 2010; G.\ Nikolov and R.\ Uluchev, eds.), Prof.\ M.\ Drinov Acad.\ Publ.\ House, Sofia, 2012, pp.\ 227--264.
-\bibitem{NS2} G.\ Nikolov and A.\ Shadrin, \emph{On Markov--Duffin--Schaeffer inequalities with a majorant.\ II}, in: Constructive Theory of Functions (Sozopol 2013; K.\ Ivanov, G.\ Nikolov and R.\ Uluchev, eds.), Prof.\ M.\ Drinov Acad.\ Publ.\ House, Sofia, 2014, pp.\ 175--197; arXiv:1210.7795 (lemma numbers cited in the text refer to the arXiv version).
+\bibitem{NS2} G.\ Nikolov and A.\ Shadrin, \emph{On Markov--Duffin--Schaeffer inequalities with a majorant.\ II}, in: Constructive Theory of Functions (Sozopol 2013; K.\ Ivanov, G.\ Nikolov and R.\ Uluchev, eds.), Prof.\ M.\ Drinov Acad.\ Publ.\ House, Sofia, 2014, pp.\ 175--197; arXiv:1210.7795 (theorem and lemma numbers cited in the text refer to the arXiv version).
 \bibitem{Vid} V.\ S.\ Videnskii, \emph{On estimates of derivatives of a polynomial}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{15} (1951), 401--420 (Russian).
 \bibitem{KS} S.\ Karlin and W.\ J.\ Studden, \emph{Tchebycheff Systems: With Applications in Analysis and Statistics}, Interscience, New York, 1966.
+\bibitem{Kar76} S.\ Karlin, \emph{On a class of best nonlinear approximation problems and extended monosplines}, in: Studies in Spline Functions and Approximation Theory (S.\ Karlin, C.\ A.\ Micchelli, A.\ Pinkus and I.\ J.\ Schoenberg, eds.), Academic Press, New York, 1976, pp.\ 19--66.
 \bibitem{GS} U.\ Grenander and G.\ Szeg\H{o}, \emph{Toeplitz Forms and Their Applications}, Univ.\ California Press, Berkeley, 1958 (Fej\'er--Riesz factorization).
 \bibitem{Sz} G.\ Szeg\H{o}, \emph{Orthogonal Polynomials}, 4th ed., Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ \textbf{23}, Amer.\ Math.\ Soc., Providence, RI, 1975.
 \end{thebibliography}
